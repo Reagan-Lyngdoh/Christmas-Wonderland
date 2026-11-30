@@ -106,6 +106,22 @@
       box-shadow: 0 20px 45px -10px rgba(212, 175, 55, 0.3), 0 0 25px rgba(212, 175, 55, 0.15);
     }
 
+    .surprise-modal-card {
+      max-height: calc(100vh - 2rem);
+      max-height: calc(100dvh - 2rem);
+    }
+    .surprise-modal-content {
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    @media (max-width: 639px) {
+      .surprise-modal-card {
+        max-height: 85vh;
+        max-height: 85dvh;
+      }
+    }
+
     /* Shimmering Gold & Ruby Text */
     .gold-gradient-text {
       background: linear-gradient(135deg, #fff7d6 0%, #f7d070 30%, #d4af37 70%, #997316 100%);
@@ -1302,13 +1318,14 @@
 
   <!-- 9. SECRET CHRISTMAS SURPRISE (FULLSCREEN MODAL) -->
   <div id="surpriseModal" class="fixed inset-0 z-50 bg-midnight-950/95 backdrop-blur-2xl flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-500">
-    <div class="relative w-full max-w-2xl glass-panel rounded-3xl p-8 sm:p-12 border-2 border-festive-gold shadow-[0_0_60px_rgba(212,175,55,0.4)] text-center overflow-hidden">
+    <div class="surprise-modal-card relative flex w-full max-w-2xl flex-col glass-panel rounded-3xl border-2 border-festive-gold shadow-[0_0_60px_rgba(212,175,55,0.4)] text-center overflow-hidden">
       
       <!-- Close Button -->
-      <button id="closeSurpriseModalBtn" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-midnight-800 border border-slate-600 text-slate-300 hover:text-white flex items-center justify-center text-sm transition-all hover:scale-110">
+      <button id="closeSurpriseModalBtn" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-midnight-800 border border-slate-600 text-slate-300 hover:text-white flex items-center justify-center text-sm transition-all hover:scale-110">
         ✕
       </button>
 
+      <div class="surprise-modal-content flex-1 p-5 sm:p-12">
       <!-- Golden Animated Snowflake Ornament -->
       <div class="text-5xl mb-4 animate-bounce">
         🌟
@@ -1350,6 +1367,7 @@
         </p>
       </div>
 
+      </div>
     </div>
   </div>
 
