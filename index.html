@@ -133,6 +133,20 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
+    #liveCardPreview {
+      isolation: isolate;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), inset 0 0 50px rgba(255, 255, 255, 0.035);
+    }
+    #liveCardPreview::before {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(247, 208, 112, 0.55);
+      border-radius: 1.15rem;
+      box-shadow: inset 0 0 28px rgba(247, 208, 112, 0.06);
+      pointer-events: none;
+      z-index: 0;
+    }
     .aurora-gradient-text {
       background: linear-gradient(135deg, #bbf7d0 0%, #38bdf8 50%, #c084fc 100%);
       -webkit-background-clip: text;
@@ -842,48 +856,59 @@
           </div>
 
           <!-- THE CHRISTMAS CARD -->
-          <div id="liveCardPreview" class="relative w-full max-w-lg aspect-[4/3] rounded-3xl p-8 sm:p-10 flex flex-col justify-between border-4 border-festive-gold shadow-2xl transition-all duration-500 overflow-hidden bg-gradient-to-br from-[#0c3d25] via-[#082a19] to-[#04160d]">
+          <div id="liveCardPreview" class="relative w-full max-w-lg aspect-[4/3] rounded-3xl p-6 sm:p-8 flex flex-col justify-between border-4 border-festive-gold shadow-2xl transition-all duration-500 overflow-hidden bg-gradient-to-br from-[#0c3d25] via-[#082a19] to-[#04160d]">
             
             <!-- Ornate Filigree Corner Borders -->
-            <div class="absolute top-2 left-2 text-festive-gold/60 text-xl font-serif pointer-events-none select-none">❧</div>
-            <div class="absolute top-2 right-2 text-festive-gold/60 text-xl font-serif pointer-events-none select-none">☙</div>
-            <div class="absolute bottom-2 left-2 text-festive-gold/60 text-xl font-serif pointer-events-none select-none">❧</div>
-            <div class="absolute bottom-2 right-2 text-festive-gold/60 text-xl font-serif pointer-events-none select-none">☙</div>
+            <div class="absolute top-4 left-4 text-festive-brightGold/80 text-lg font-serif pointer-events-none select-none z-10">✦</div>
+            <div class="absolute top-4 right-4 text-festive-brightGold/80 text-lg font-serif pointer-events-none select-none z-10">✦</div>
+            <div class="absolute bottom-4 left-4 text-festive-brightGold/80 text-lg font-serif pointer-events-none select-none z-10">✦</div>
+            <div class="absolute bottom-4 right-4 text-festive-brightGold/80 text-lg font-serif pointer-events-none select-none z-10">✦</div>
 
             <!-- Card Top Header -->
-            <div class="text-center">
-              <div class="text-2xl sm:text-3xl mb-1">🎄 ✦ ❄️</div>
-              <h4 class="font-cinzel text-xs sm:text-sm font-semibold tracking-widest text-festive-brightGold uppercase">
-                Warmest Holiday Greetings
+            <div class="relative z-10 text-center">
+              <div class="text-xl sm:text-2xl mb-1" aria-hidden="true">✨ 🎄 ✨</div>
+              <div class="font-outfit text-[9px] sm:text-[10px] font-semibold tracking-[0.3em] text-festive-brightGold/80 uppercase mb-1">
+                A blessing for you
+              </div>
+              <h4 class="font-playfair text-2xl sm:text-3xl font-semibold tracking-wide text-festive-brightGold">
+                Merry Christmas
               </h4>
-              <div class="h-0.5 w-16 bg-festive-gold/50 mx-auto mt-1"></div>
+              <div class="flex items-center justify-center gap-2 mt-2 text-festive-gold/70" aria-hidden="true">
+                <span class="h-px w-8 bg-current"></span><span class="text-[9px]">✦</span><span class="h-px w-8 bg-current"></span>
+              </div>
             </div>
 
             <!-- Card Core Body -->
-            <div class="text-center my-auto px-4">
-              <div id="cardPreviewTo" class="font-playfair text-xl sm:text-2xl font-bold text-white mb-2 drop-shadow">
+            <div class="relative z-10 text-center my-auto px-4">
+              <div id="cardPreviewTo" class="font-playfair text-lg sm:text-xl font-semibold text-white mb-2 drop-shadow">
                 Dearest Beloved Family & Friends,
               </div>
-              <p id="cardPreviewBody" class="font-outfit text-xs sm:text-sm text-slate-200 leading-relaxed italic max-w-md mx-auto">
+              <p id="cardPreviewBody" class="font-outfit text-xs sm:text-sm text-slate-200 leading-relaxed max-w-md mx-auto">
                 "Wishing you endless peace, warm memories, and boundless happiness."
               </p>
+              <div class="mt-3 sm:mt-4 mx-auto max-w-sm border-t border-festive-gold/30 pt-2">
+                <p class="font-playfair text-[11px] sm:text-xs italic leading-relaxed text-festive-brightGold/90">
+                  “For unto us a child is born, unto us a son is given.”
+                </p>
+                <p class="font-outfit text-[9px] sm:text-[10px] tracking-widest text-festive-gold/70 uppercase mt-1">Isaiah 9:6</p>
+              </div>
             </div>
 
             <!-- Card Bottom Signature -->
-            <div class="flex items-end justify-between border-t border-festive-gold/30 pt-3">
+            <div class="relative z-10 flex items-end justify-between gap-2 border-t border-festive-gold/30 pt-2 sm:pt-3">
               <div>
-                <span class="text-[10px] text-festive-gold/80 block uppercase font-mono tracking-wider">MERRY CHRISTMAS 2026</span>
-                <span class="text-[10px] text-slate-400">Christmas Wonderland</span>
+                <span class="text-[8px] sm:text-[9px] text-festive-gold/80 block uppercase font-outfit tracking-[0.16em]">Christmas 2026</span>
+                <span class="text-[8px] sm:text-[9px] text-slate-400">With love &amp; light</span>
               </div>
               
               <!-- Wax Seal Motif -->
-              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-festive-ruby via-festive-brightRuby to-rose-900 border-2 border-festive-gold flex items-center justify-center text-xs shadow-md">
+              <div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-full bg-gradient-to-br from-festive-ruby via-festive-brightRuby to-rose-900 border-2 border-festive-gold flex items-center justify-center text-sm shadow-lg shadow-black/30" aria-label="Christmas star seal">
                 ⭐
               </div>
 
               <div class="text-right">
-                <span class="text-[10px] text-slate-400 block">From</span>
-                <span id="cardPreviewFrom" class="font-script text-base sm:text-lg text-festive-brightGold font-bold">
+                <span class="text-[8px] sm:text-[9px] text-slate-400 block uppercase tracking-widest">With love,</span>
+                <span id="cardPreviewFrom" class="font-script text-base sm:text-lg text-festive-brightGold font-bold leading-tight">
                   With boundless love & joy
                 </span>
               </div>
@@ -2554,6 +2579,7 @@
     const cardPreviewBody = document.getElementById('cardPreviewBody');
     const liveCardPreview = document.getElementById('liveCardPreview');
     const cardToast = document.getElementById('cardToast');
+    const christmasScripture = '“For unto us a child is born, unto us a son is given.” — Isaiah 9:6';
 
     function updateCardPreview() {
       const toVal = (cardRecipientInput && cardRecipientInput.value.trim()) || "Beloved Family & Friends";
@@ -2615,7 +2641,7 @@
         btn.classList.remove('border-slate-700', 'text-slate-300');
 
         if (liveCardPreview && styleThemes[style]) {
-          liveCardPreview.className = 'relative w-full max-w-lg aspect-[4/3] rounded-3xl p-8 sm:p-10 flex flex-col justify-between border-4 shadow-2xl transition-all duration-500 overflow-hidden ' + styleThemes[style];
+          liveCardPreview.className = 'relative w-full max-w-lg aspect-[4/3] rounded-3xl p-6 sm:p-8 flex flex-col justify-between border-4 shadow-2xl transition-all duration-500 overflow-hidden ' + styleThemes[style];
         }
       });
     });
@@ -2635,7 +2661,7 @@
         const to = (cardRecipientInput && cardRecipientInput.value.trim()) || "Beloved Family & Friends";
         const from = (cardSenderInput && cardSenderInput.value.trim()) || "With love";
         const body = (cardPreviewBody && cardPreviewBody.textContent) || "";
-        const fullGreeting = '🎄 MERRY CHRISTMAS 2026 🎄\n\nDearest ' + to + ',\n\n' + body + '\n\n- ' + from + '\n\nCreated with Christmas Wonderland: ' + window.location.href;
+        const fullGreeting = '🎄 MERRY CHRISTMAS 2026 🎄\n\nDearest ' + to + ',\n\n' + body + '\n\n📖 ' + christmasScripture + '\n\n- ' + from + '\n\nCreated with Christmas Wonderland: ' + window.location.href;
 
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -2662,7 +2688,7 @@
         const to = (cardRecipientInput && cardRecipientInput.value.trim()) || "Beloved Family & Friends";
         const from = (cardSenderInput && cardSenderInput.value.trim()) || "With love";
         const body = (cardPreviewBody && cardPreviewBody.textContent) || "";
-        const text = '🎄 *MERRY CHRISTMAS!* 🎄\n\n*Dearest ' + to + ',*\n\n' + body + '\n\n✨ *' + from + '*\n\nExplore this magical greeting on Christmas Wonderland:\n' + window.location.href;
+        const text = '🎄 *MERRY CHRISTMAS!* 🎄\n\n*Dearest ' + to + ',*\n\n' + body + '\n\n📖 _' + christmasScripture + '_\n\n✨ *' + from + '*\n\nExplore this magical greeting on Christmas Wonderland:\n' + window.location.href;
         const waUrl = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(text);
         window.open(waUrl, '_blank');
       });
@@ -2717,47 +2743,66 @@
 
         // Header
         ctx.fillStyle = '#f7d070';
-        ctx.font = 'bold 36px Cinzel, serif';
+        ctx.font = '600 24px Outfit, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('🎄  WARMEST HOLIDAY GREETINGS  🎄', 600, 140);
+        ctx.font = '28px serif';
+        ctx.fillText('✨  🎄  ✨', 600, 72);
+        ctx.font = '600 24px Outfit, sans-serif';
+        ctx.fillText('A CHRISTMAS BLESSING', 600, 115);
+
+        ctx.font = '600 54px "Playfair Display", serif';
+        ctx.fillText('Merry Christmas', 600, 185);
+
+        ctx.fillStyle = theme.innerBorder;
+        ctx.fillRect(500, 215, 200, 2);
 
         // Recipient
         const to = (cardPreviewTo && cardPreviewTo.textContent) || "Dearest Loved Ones,";
         ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 52px "Playfair Display", serif';
-        ctx.fillText(to, 600, 290);
+        ctx.font = '600 42px "Playfair Display", serif';
+        ctx.fillText(to, 600, 295, 1000);
 
         // Message
         const msg = (cardPreviewBody && cardPreviewBody.textContent) || '"Wishing you peace, happiness, and joy!"';
         ctx.fillStyle = '#e2f1ff';
-        ctx.font = 'italic 34px "Outfit", sans-serif';
+        ctx.font = '28px Outfit, sans-serif';
         
         // Wrap text
         const words = msg.split(' ');
         let line = '';
-        let y = 430;
+        let y = 385;
         for (let n = 0; n < words.length; n++) {
           const testLine = line + words[n] + ' ';
           const metrics = ctx.measureText(testLine);
           if (metrics.width > 900 && n > 0) {
-            ctx.fillText(line, 600, y);
+            ctx.fillText(line, 600, y, 980);
             line = words[n] + ' ';
-            y += 50;
+            y += 42;
           } else {
             line = testLine;
           }
         }
-        ctx.fillText(line, 600, y);
+        ctx.fillText(line, 600, y, 980);
+
+        const verseY = Math.max(510, y + 85);
+        ctx.fillStyle = theme.innerBorder;
+        ctx.fillRect(360, verseY - 38, 480, 1);
+        ctx.fillStyle = '#f7d070';
+        ctx.font = 'italic 26px "Playfair Display", serif';
+        ctx.fillText('“For unto us a child is born, unto us a son is given.”', 600, verseY, 1000);
+        ctx.fillStyle = '#d4af37';
+        ctx.font = '600 18px Outfit, sans-serif';
+        ctx.fillText('ISAIAH 9:6', 600, verseY + 34);
 
         // Footer signature
         ctx.fillStyle = '#f7d070';
         ctx.font = '40px "Great Vibes", cursive';
         const from = (cardPreviewFrom && cardPreviewFrom.textContent) || "With love";
-        ctx.fillText(from, 600, 750);
+        ctx.fillText(from, 600, 755, 900);
 
         ctx.fillStyle = '#d4af37';
-        ctx.font = 'bold 22px Cinzel, serif';
-        ctx.fillText('CHRISTMAS WONDERLAND 2026', 600, 800);
+        ctx.font = '600 18px Outfit, sans-serif';
+        ctx.fillText('CHRISTMAS 2026  ·  WITH LOVE & LIGHT', 600, 810);
 
         // Trigger Download
         const a = document.createElement('a');
